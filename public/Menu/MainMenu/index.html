@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главное меню - Алгоритмика</title>
+    
+    <!-- Шрифты -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Стили -->
+    <link rel="stylesheet" href="../../assets/css/global.css">
+    <link rel="stylesheet" href="../../Menu/MainMenu/style.css">
+</head>
+<body>
+    <header class="top-bar">
+        <div class="left-group">
+            <h1 class="logo-text">Алгоритмика</h1>
+        </div>
+        <div class="right-group">
+            <!-- Контейнер времени с семантическим тегом -->
+            <div class="time-info">
+                <span></span>
+            </div>
+        
+            <!-- Блок информации о пользователе -->
+            <div class="user-info">
+                <div class="user-avatar" role="img" aria-label="Аватар профиля">
+                    <img src="../../assets/icons/avatar.png" 
+                         alt="avatar"
+                         loading="lazy"
+                         width="40"
+                         height="40">
+                </div>
+                
+                <div class="user-details">
+                    <h3 class="user-name">Name Surename</h3>
+                    <p class="user-meta">Role | venues</p>
+                </div>
+            </div>
+        
+            <!-- Кнопка выхода с иконкой профиля -->
+            <div class="exit-wrapper">
+                <button id="ExitBtn" 
+                        class="exit-btn"
+                        aria-label="Выйти из профиля"
+                        title="Выход из профиля">
+                    <span class="material-icons" aria-hidden="true">logout</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- В боковой панели добавьте data-атрибуты -->
+    <nav class="side-panel">
+        <ul class="menu-list">
+            <li class="menu-item" data-target="home.html">
+                <span class="material-icons">home</span>
+                <span>Главная</span>
+            </li>
+            <li class="menu-item" data-target="staff.html">
+                <span class="material-icons">people</span>
+                <span>Сотрудники</span>
+            </li>
+            <li class="menu-item" data-target="lessons.html">
+                <span class="material-icons">schedule</span>
+                <span>Занятия</span>
+            </li>
+            <li class="menu-item" data-target="groups.html">
+                <span class="material-icons">groups</span>
+                <span>Группы</span>
+            </li>
+            <li class="menu-item" data-target="students.html">
+                <span class="material-icons">person</span>
+                <span>Ученики</span>
+            </li>
+            <li class="menu-item" data-target="analytics.html">
+                <span class="material-icons">analytics</span>
+                <span>Аналитика</span>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Основной контент -->
+    <main>
+        <div class="main-content">          
+            <div class="iframe-container">
+                <iframe 
+                    id="content-frame"
+                    class="responsive-iframe"
+                    allowfullscreen
+                    title="Основной контент">
+                </iframe>
+            </div>
+        </div>    
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

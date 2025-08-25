@@ -1,0 +1,279 @@
+/* ================= ОСНОВНАЯ СТРУКТУРА ================= */
+body {
+    grid-template-columns: 50px 1fr;
+    grid-template-rows: 60px 1fr;
+}
+
+.side-panel {
+    margin-top: 60px;
+    position: fixed; 
+    left: 0;
+    top: 0;
+    height: 100vh; 
+    width: 70px;
+    z-index: 1000; 
+    background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    transition: width 0.3s;
+    overflow: hidden;
+}
+
+.side-panel:hover {
+    width: 250px;
+}
+
+.main-content {
+    margin-left: 90px;
+    margin-right: 20px;
+    margin-bottom: 20px;  
+    margin-top: 20px;
+    position: relative; 
+    z-index: 1; 
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow-y: auto;
+    min-height: calc(100vh - 120px);
+    box-sizing: border-box; 
+}
+
+/* ================= ВЕРХНЯЯ ПАНЕЛЬ ================= */
+/* Фиксированная шапка */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(36, 11, 48, 0.95);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); /* Добавляем тень для глубины */
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    height: 60px;
+    background: transparent !important; /* Убираем прозрачный фон */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.left-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.logo-text {
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* ================= ПРАВАЯ ГРУППА ЭЛЕМЕНТОВ ================= */
+.right-group {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    overflow: visible !important;
+}
+
+.time-info {
+    font-size: 16px;
+    font-weight: 500;
+    opacity: 0.9;
+    padding: 8px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+}
+
+/* ================= ИНФОРМАЦИЯ О ПОЛЬЗОВАТЕЛЕ ================= */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 5px 15px;
+    border-radius: 25px;
+    transition: background 0.3s;
+}
+
+.user-info:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.user-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 10%;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.user-details h3 {
+    font-size: 19px;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.user-details p {
+    font-size: 14px;
+    opacity: 0.85;
+    letter-spacing: 0.3px;
+}
+
+/* ================= КНОПКА ВЫХОДА ================= */
+.exit-wrapper {
+    overflow: visible; /* Изменено с hidden */
+    padding: 8px; /* Увеличенный padding */
+    margin: -4px; /* Компенсация для позиционирования */
+}
+
+.exit-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transform: scale(1); /* Явное указание начального состояния */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 0 4px transparent; /* Резерв для анимации */
+}
+
+.exit-btn:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1); /* Добавляем "буферную зону" */
+}
+
+.exit-btn:active {
+    transform: scale(0.95) !important; /* Приоритет для активного состояния */
+}
+
+.exit-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
+}
+
+.exit-btn .material-icons {
+    font-size: 24px;
+    transition: transform 0.3s ease;
+}
+
+.exit-btn:hover .material-icons {
+    transform: translateX(2px);
+}
+
+/* ================= АНИМАЦИИ ================= */
+@keyframes pulse {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    50% { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+}
+
+.exit-btn.pulse {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* ================= МЕНЮ ================= */
+/* Основной контент */
+main {
+    margin-top: 60px; /* Высота шапки */
+    padding: 20px;
+    min-height: calc(100vh - 60px); /* Занимает всю высоту экрана минус шапка */
+    box-sizing: border-box;
+    overflow-y: auto; /* Добавляет скролл при необходимости */
+}
+.menu-list {
+    list-style: none;
+    padding: 20px 0;
+    margin: 0;
+}
+
+.menu-item {
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.menu-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.menu-item .material-icons {
+    margin-right: 20px;
+    font-size: 26px;
+    min-width: 30px;
+}
+
+.responsive-iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Адаптация под ваш дизайн */
+.main-content {
+    position: relative;
+    padding: 20px;
+}
+
+@media (max-width: 768px) {
+    .iframe-container {
+        padding-top: 75%; /* Соотношение 4:3 для мобильных */
+    }
+}
+
+.iframe-error {
+    display: block;
+    padding: 20px;
+    margin: 20px;
+    background-color: #fff3f3;
+    border: 1px solid #ffcdd2;
+    border-radius: 4px;
+    color: #d32f2f;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Добавляем поддержку старых браузеров для grid */
+@supports not (display: grid) {
+    body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .main-content {
+        margin-left: 90px;
+        width: calc(100% - 110px);
+    }
+}
+
+/* Фолбэк для rgba */
+@supports not (background: rgba(255, 255, 255, 0.1)) {
+    .side-panel {
+        background: #f5f5f5;
+    }
+    .main-content {
+        background: #f0f0f0;
+    }
+    header {
+        background: #240b30;
+    }
+}
